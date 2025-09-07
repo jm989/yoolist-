@@ -1,55 +1,44 @@
+"use client"
 import Image from "next/image";
+import  { useState } from "react";
+
 
 export default function Home() {
+  const initialTasks = [];
+  const [taskList, setTasks] = useState(initialTasks);
+  const [currentInput, setInput] = useState('');
+
+  function handleDeleteTask (indexToDelete) {
+    const newTaskList = taskList.filter((task, index) => {
+      return index !== indexToDelete
+    });
+    setTasks(newTaskList);
+
+  };
   return (
     <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+        <h1>YooList</h1>
+          <input value={currentInput} type="text" className="border border-gray-400 rounded-md p-2" onChange={(e) => {
+            setInput(e.target.value);
+          }} />
+          <button className="border border-gray-400 rounded-md p-1" onClick={() => {
+            setTasks([...taskList, currentInput]);
+            setInput("");
+          }}>
+          CLICK ME
+          </button>
+        <ul>
+          {taskList.map((task, index) => {
+            return (
+              <li key={task}>
+                {task}
+                <button className="border border-gray-400 rounded-md p-1 m-2" onClick={() => {
+                  handleDeleteTask(index);
+                }}>Delete Task</button>
+                </li>
+          )})}
+        </ul>
       </main>
       <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
         <a
